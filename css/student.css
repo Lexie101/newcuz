@@ -1,0 +1,371 @@
+/* ====== Reset & Base Styling ====== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: 
+        linear-gradient(135deg, #00897b 0%, #00695c 25%, #004d40 75%, #00322e 100%);
+    position: relative;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 10% 40%, rgba(76, 175, 80, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 90% 60%, rgba(0, 150, 136, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+    pointer-events: none;
+    z-index: 0;
+    animation: subtleShift 12s linear infinite;
+}
+
+@keyframes subtleShift {
+    0% { transform: translateY(0) scale(1); opacity: 0.9; }
+    50% { transform: translateY(-6px) scale(1.02); opacity: 1; }
+    100% { transform: translateY(0) scale(1); opacity: 0.9; }
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ====== Container ====== */
+.container {
+    width: 100%;
+    max-width: 500px;
+    background: 
+        linear-gradient(135deg, rgba(0, 137, 123, 0.92) 0%, rgba(0, 105, 92, 0.92) 100%);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    border-radius: 16px;
+    box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 16px 48px rgba(76, 175, 80, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* ====== Header ====== */
+.header {
+    background-color: #101e33;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #2a3d5c;
+}
+
+.logo {
+    max-width: 80px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 1.5rem;
+    color: #00c3ff;
+}
+
+/* ====== Card Blocks ====== */
+.card {
+    padding: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.map-container {
+    height: 300px;
+    background-color: #0d1626;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* ====== Bus Info ====== */
+.bus-info h2 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #00ffbd;
+}
+
+#bus-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#bus-list .bus-item {
+    background-color: #13233b;
+    padding: 10px;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    font-size: 0.95rem;
+}
+
+/* ====== Button Styling ====== */
+.logout-btn {
+    width: calc(100% - 30px);
+    padding: 12px 15px;
+    background-color: #00c3ff;
+    color: #0d1a2f;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin: 15px;
+    display: block;
+}
+
+.logout-btn:hover {
+    background-color: #00a3dd;
+}
+
+/* ====== Button Group ====== */
+.button-group {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    justify-content: center;
+}
+
+.button-group button {
+    flex: 1;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.home-btn {
+    background-color: #7289da;
+    color: #ffffff;
+}
+
+.home-btn:hover {
+    background-color: #5a6fa8;
+}
+
+.logout-btn {
+    width: auto;
+    margin: 0;
+    background-color: #c23c2a;
+    color: #ffffff;
+}
+
+.logout-btn:hover {
+    background-color: #a02f1f;
+}
+
+/* ====== Alert Messages ====== */
+.alert {
+    padding: 12px 15px;
+    margin: 10px 15px;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    display: none;
+}
+
+.alert.show {
+    display: block;
+}
+
+.alert.error {
+    background-color: #c23c2a;
+    color: #ffffff;
+    border-left: 4px solid #ff0000;
+}
+
+.alert.success {
+    background-color: #2ecc71;
+    color: #ffffff;
+    border-left: 4px solid #00ff00;
+}
+
+/* ====== Delay Alerts Section ====== */
+.delay-alerts {
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.15), rgba(255, 107, 107, 0.05));
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px;
+}
+
+.delay-alerts h2 {
+    color: #ff6b6b;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.delay-item {
+    background-color: rgba(255, 107, 107, 0.1);
+    border-left: 4px solid #ff6b6b;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    animation: slideDown 0.3s ease-out;
+}
+
+.delay-item h3 {
+    color: #ff9999;
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+}
+
+.delay-item p {
+    color: #ccc;
+    font-size: 0.85rem;
+    margin: 3px 0;
+}
+
+.delay-reason {
+    display: inline-block;
+    background-color: #ff6b6b;
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* ====== ETA Countdown Section ====== */
+.eta-countdown {
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.15), rgba(46, 204, 113, 0.05));
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px;
+}
+
+.eta-countdown h2 {
+    color: #2ecc71;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.eta-item {
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(46, 204, 113, 0.08));
+    border-left: 4px solid #2ecc71;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    animation: slideDown 0.3s ease-out;
+}
+
+.eta-item h3 {
+    color: #7fdbca;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.destination {
+    display: inline-block;
+    background-color: #2ecc71;
+    color: #1a1a1a;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.countdown-timer {
+    font-size: 1.3rem;
+    color: #2ecc71;
+    font-weight: bold;
+    margin: 10px 0;
+    font-family: 'Courier New', monospace;
+}
+
+.countdown-progress {
+    width: 100%;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.countdown-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #2ecc71, #27ae60);
+    transition: width 0.3s ease;
+    border-radius: 3px;
+}
+
+.countdown-progress-bar.warning {
+    background: linear-gradient(90deg, #f39c12, #e67e22);
+}
+
+.countdown-progress-bar.danger {
+    background: linear-gradient(90deg, #e74c3c, #c0392b);
+}
+
+.eta-driver {
+    color: #999;
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+
+.map-container {
+    height: 360px;
+    min-height: 260px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 15px;
+}
+
+.map-container #map {
+    width: 100%;
+    height: 100%;
+}

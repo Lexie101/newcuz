@@ -5,29 +5,40 @@
     <link rel="stylesheet" href="../css/admin.css">  <!-- Corrected path -->
 </head>
 <body>
-    <div class="admin-container"> <!-- Changed class for more specific styling -->
+    <div class="admin-container">
         <h1>Admin Dashboard</h1>
         
-        <div class="driver-management card">
-            <h2>Driver Management</h2>
-            
-            <div class="add-driver">
-                <input type="email" id="new-driver-email" placeholder="Driver Email">
-                <input type="password" id="new-driver-password" placeholder="Password">
-                <button id="add-driver-btn">Add Driver</button>
+        <div class="admin-content">
+            <div class="section">
+                <h2>Current Drivers</h2>
+                <div id="driver-list" class="driver-list-card">
+                    <ul id="drivers">
+                        <!-- Driver items will be populated by script.js -->
+                    </ul>
+                </div>
             </div>
             
-            <div id="driver-list" class="card">
-                <h3>Current Drivers</h3>
-                <ul id="drivers">
-                    <!-- Driver items will be populated by script.js -->
-                </ul>
+            <div class="section">
+                <h2>Add New Driver</h2>
+                <div class="driver-management card">
+                    <div class="form-group">
+                        <input type="text" id="new-driver-name" placeholder="Driver Name" required>
+                        <input type="email" id="new-driver-email" placeholder="Driver Email" required>
+                        <input type="password" id="new-driver-password" placeholder="Password" required>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <button id="add-driver-btn" class="btn-add">Add Driver</button>
+                        <button id="sync-queue-btn" class="btn-sync">Sync Queue</button>
+                    </div>
+                    <div id="add-driver-alert" class="alert"></div>
+                </div>
             </div>
         </div>
-        
-        <button id="logout" class="logout-btn">Logout</button>
     </div>
     
+    <button id="logout" class="logout-btn">Logout</button>
+    
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
     <script src="../js/script.js"></script>
 </body>
 </html>

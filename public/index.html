@@ -1,46 +1,93 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cavendish Bus Tracker</title>
     <link rel="stylesheet" href="../css/index.css">
+    <script>
+        // Clear any stale auth data on index page load to prevent redirects
+        window.addEventListener('DOMContentLoaded', () => {
+            const authToken = localStorage.getItem('authToken');
+            const currentUser = localStorage.getItem('currentUser');
+            
+            console.log('Index page loaded. Auth token exists:', !!authToken);
+            console.log('Current user exists:', !!currentUser);
+            
+            // If we have stale data, log it and keep it for now
+            if (currentUser) {
+                try {
+                    const user = JSON.parse(currentUser);
+                    console.log('Found user in localStorage:', user);
+                } catch (e) {
+                    console.error('Invalid user data:', e);
+                }
+            }
+        });
+    </script>
 </head>
-<body class="student-active">
+<body>
     <div class="container">
-        <h1>Cavendish Bus Tracker</h1>
+        <div class="header">
+            <img src="../img/logo.jpeg" alt="Cavendish University" class="logo">
+            <h1>Cavendish Bus Tracker</h1>
+        </div>
         
+        <div id="login-cta" style="margin-bottom: 18px; text-align:center;">
+            <button id="login-cta-btn" style="padding:12px 18px; border-radius:24px; background: #00c3ff; color:#04202a; border:none; font-weight:700; box-shadow:0 6px 18px rgba(0,0,0,0.15);">Get started — Log in</button>
+        </div>
+
         <div class="role-toggle">
-            <button class="active" data-role="student">Student</button>
+            <button data-role="student">Student</button>
             <button data-role="driver">Driver</button>
             <button data-role="admin">Admin</button>
         </div>
-    
-
         
-        <div id="student-view" class="login-view">
-            <h2>Student Login</h2>
-            <input type="email" id="student-email" placeholder="School Email">
-            <button id="student-login">Track Buses</button>
+        <div id="student-view" class="login-view" style="display:none;">
+            <h2>Student Access</h2>
+            <div id="student-email-form">
+                <input type="email" id="student-email" placeholder="student@students.cavendish.co.zm" required>
+                <button id="student-login" class="login-btn">Send OTP</button>
+            </div>
+            <div id="student-otp-form" style="display:none;">
+                <p style="text-align: center; color: #666; margin-bottom: 15px;">Enter the OTP sent to your email</p>
+                <input type="text" id="student-otp" placeholder="Enter 6-digit OTP" maxlength="6" required>
+                <button id="student-verify-otp" class="login-btn">Verify OTP</button>
+                <button id="student-back" class="back-btn">Back</button>
+                <p id="otp-timer" style="text-align: center; color: #ff6b6b; font-size: 12px; margin-top: 10px;"></p>
+            </div>
             <div id="student-alert" class="alert"></div>
-
         </div>
         
         <div id="driver-view" class="login-view" style="display:none;">
             <h2>Driver Login</h2>
-            <input type="email" id="driver-email" placeholder="Email">
-            <input type="password" id="driver-password" placeholder="Password">
-            <button id="driver-login">Login</button>
+    
+            <input type="email" id="driver-email" placeholder="Email" required>
+            <input type="password" id="driver-password" placeholder="Password" required>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button id="driver-login" class="login-btn">Login</button>
+                <button id="driver-autofill-test" class="login-btn" style="background:#00b894;">Autofill/Test</button>
+            </div>
+            <div id="driver-alert" class="alert"></div>
         </div>
         
         <div id="admin-view" class="login-view" style="display:none;">
             <h2>Admin Login</h2>
-            <input type="email" id="admin-email" placeholder="Email">
-            <input type="password" id="admin-password" placeholder="Password">
-            <button id="admin-login">Login</button>
+            <div id="index-alert" class="alert" style="display:none; margin: 10px 15px;"></div>
+           
+            <input type="email" id="admin-email" placeholder="enter admin email" required>
+            <input type="password" id="admin-password" placeholder="Password" required>
+            <button id="admin-login" class="login-btn">Login</button>
         </div>
+        
         <div id="admin-alert" class="alert"></div>
-
+        
+        <div style="margin-top: 20px; padding: 10px; background: #f0f0f0; border-radius: 5px; text-align: center;">
+            <small>Having issues? <button onclick="localStorage.clear(); console.log('localStorage cleared'); alert('localStorage cleared! Refresh the page.');" style="background: none; border: none; color: blue; text-decoration: underline; cursor: pointer;">Clear browser storage</button></small>
+        </div>
     </div>
     
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
     <script src="../js/script.js"></script>
 </body>
 </html>

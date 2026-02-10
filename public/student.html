@@ -1,27 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Bus Tracking</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Tracking - Cavendish University</title>
     <link rel="stylesheet" href="../css/student.css">
-    <!-- Add Google Maps API script -->
-    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" defer></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
     <div class="container">
-        <h1>Bus Tracking</h1>
-        
-        <div class="map-container">
-            <div id="map"></div>
+        <div class="header">
+            <img src="../img/logo.jpeg" alt="Cavendish University" class="logo">
+            <h1>Live Bus Tracking</h1>
         </div>
         
-        <div class="bus-info">
+        <div class="map-container card">
+            <div id="map"></div>
+        </div>
+
+        <div class="delay-alerts card">
+            <h2>Delay Alerts</h2>
+            <div id="delays-list">
+                <p style="text-align: center; color: #666; padding: 20px;">No delays reported</p>
+            </div>
+        </div>
+
+        <div class="eta-countdown card">
+            <h2>Bus Arrival Times</h2>
+            <div id="eta-list">
+                <p style="text-align: center; color: #666; padding: 20px;">No ETAs available</p>
+            </div>
+        </div>
+
+        <div class="bus-info card">
             <h2>Active Buses</h2>
             <div id="bus-list"></div>
         </div>
         
-        <button id="logout">Back to Home</button>
+        <!-- Alert div for error messages -->
+        <div id="student-alert" class="alert"></div>
+        
+        <div class="button-group">
+            <button id="home-btn" class="home-btn">Home</button>
+        </div>
     </div>
     
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="../js/script.js"></script>
 </body>
 </html>

@@ -1,0 +1,397 @@
+/* ====== Reset & Base Styling ====== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: 
+        linear-gradient(135deg, #1a237e 0%, #283593 25%, #1565c0 75%, #0d47a1 100%);
+    position: relative;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 15% 50%, rgba(33, 150, 243, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 85% 80%, rgba(76, 175, 80, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ====== Container ====== */
+.container {
+    width: 100%;
+    max-width: 900px;
+    background: 
+        linear-gradient(135deg, rgba(26, 35, 126, 0.92) 0%, rgba(40, 53, 147, 0.92) 100%);
+    border: 1px solid rgba(33, 150, 243, 0.3);
+    border-radius: 16px;
+    box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+    backdrop-filter: blur(10px);
+    transition: box-shadow 0.3s ease;
+}
+
+.container:hover {
+    box-shadow: 
+        0 16px 48px rgba(33, 150, 243, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.map-container #map {
+    width: 100%;
+    height: 360px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+/* ====== Header ====== */
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.header img {
+    max-width: 60px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* ====== Card ====== */
+.card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px;
+}
+
+/* ====== Location Sharing ====== */
+.location-sharing h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    flex: 1;
+}
+
+.btn-primary {
+    background-color: #4caf50;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #45a049;
+}
+
+.btn-secondary {
+    background-color: #f44336;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #da190b;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.status {
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* ====== Map ====== */
+.map-container {
+    height: 400px;
+    min-height: 300px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 15px;
+    flex-shrink: 1;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* ====== Logout Button ====== */
+.logout-btn {
+    width: calc(100% - 30px);
+    padding: 10px 15px;
+    background-color: #ff9800;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    margin: 15px;
+    display: block;
+}
+
+.logout-btn:hover {
+    background-color: #e68900;
+}
+
+/* ====== Button Group ====== */
+.button-group {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    justify-content: center;
+}
+
+.button-group button {
+    flex: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.home-btn {
+    background-color: #667eea;
+    color: #ffffff;
+}
+
+.home-btn:hover {
+    background-color: #5568d3;
+}
+
+.logout-btn {
+    width: auto;
+    margin: 0;
+    background-color: #c23c2a;
+    color: #ffffff;
+}
+
+.logout-btn:hover {
+    background-color: #a02f1f;
+}
+
+/* ====== Alert Messages ====== */
+.alert {
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    display: none;
+}
+
+.alert.show {
+    display: block;
+}
+
+.alert.error {
+    background-color: #c23c2a;
+    color: #ffffff;
+    border-left: 4px solid #ff0000;
+}
+
+.alert.success {
+    background-color: #2ecc71;
+    color: #ffffff;
+    border-left: 4px solid #00ff00;
+}
+
+/* ====== Delay Notification Section ====== */
+.delay-notification {
+    background: linear-gradient(135deg, rgba(194, 60, 42, 0.2), rgba(194, 60, 42, 0.1));
+    border: 1px solid rgba(194, 60, 42, 0.3);
+}
+
+.delay-notification h2 {
+    color: #ff6b6b;
+    margin-bottom: 15px;
+}
+
+.delay-notification .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.delay-notification input,
+.delay-notification select {
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+.delay-notification input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.delay-notification #delay-message {
+    grid-column: 1 / -1;
+}
+
+.delay-notification button {
+    grid-column: 1 / -1;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.delay-notification #submit-delay {
+    background-color: #ff6b6b;
+    color: #ffffff;
+}
+
+.delay-notification #submit-delay:hover {
+    background-color: #ff5252;
+}
+
+.delay-notification #clear-delay:disabled {
+    background-color: #666;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.delay-notification #clear-delay:not(:disabled) {
+    background-color: #2ecc71;
+    color: #ffffff;
+}
+
+#delay-status {
+    padding: 10px;
+    background-color: rgba(255, 107, 107, 0.1);
+    border-left: 4px solid #ff6b6b;
+    border-radius: 3px;
+    color: #ff9999;
+}
+/* ====== ETA Section ====== */
+.eta-section {
+    background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(46, 204, 113, 0.1));
+    border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.eta-section h2 {
+    color: #2ecc71;
+    margin-bottom: 15px;
+}
+
+.eta-section .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.eta-section input {
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+.eta-section input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.eta-section #eta-destination {
+    grid-column: 1 / -1;
+}
+
+.eta-section button {
+    grid-column: 1 / -1;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.eta-section #submit-eta {
+    background-color: #2ecc71;
+    color: #ffffff;
+}
+
+.eta-section #submit-eta:hover {
+    background-color: #27ae60;
+}
+
+.eta-section #clear-eta:disabled {
+    background-color: #666;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.eta-section #clear-eta:not(:disabled) {
+    background-color: #e74c3c;
+    color: #ffffff;
+}
+
+#eta-status {
+    padding: 10px;
+    background-color: rgba(46, 204, 113, 0.1);
+    border-left: 4px solid #2ecc71;
+    border-radius: 3px;
+    color: #7fdbca;
+}
