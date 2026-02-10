@@ -1,0 +1,297 @@
+/* Modern Login UI CSS */
+:root {
+    --primary-color: #1e9b8c;
+    --secondary-color: #0a7c8e;
+    --background-gradient-start: #1e9b8c;
+    --background-gradient-end: #0a7c8e;
+    --text-color: #ffffff;
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --border-radius: 30px;
+    
+    /* Background images for each role */
+    --student-bg: url('../img/cuznew.jpg'),url('../img/');
+    --driver-bg: url('../img/medc.jpg');
+    --admin-bg: url('../img/admincuz.jpg');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--background-gradient-start), var(--background-gradient-end));
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: background 0.5s ease;
+}
+
+/* Dynamic backgrounds based on active role */
+body.student-active {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), var(--student-bg);
+    background-blend-mode: multiply;
+    background-size: cover;
+    background-position: center;
+}
+
+body.driver-active {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), var(--driver-bg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body.admin-active {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), var(--admin-bg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position-y: 20%;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    color: var(--text-color);
+    margin-bottom: 30px;
+    font-weight: 300;
+    font-size: 28px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Login Box */
+.login-view {
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius);
+    padding: 40px 30px;
+    box-shadow: var(--box-shadow);
+    position: relative;
+    margin-bottom: 20px;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    transform: translateY(0);
+    opacity: 1;
+
+}
+
+.login-view.hidden {
+    transform: translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* User Icon - Dynamic based on role */
+.login-view::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 80px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-size: cover;
+    background-position: center;
+    transition: background-image 0.3s ease;
+}
+
+#student-view::before {
+    background-image: url('../img/logo.jpeg');
+}
+
+#driver-view::before {
+    background-image: url('../img/logo.jpeg');
+}
+
+#admin-view::before {
+    background-image: url('../img/logo.jpeg');
+}
+
+/* Role Toggle */
+.role-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 5px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.role-toggle button {
+    flex: 1;
+    padding: 12px 15px;
+    margin: 0 5px;
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.role-toggle button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.role-toggle button[data-role="student"]::before {
+    background-image: url('../img/logo.jpeg');
+}
+
+.role-toggle button[data-role="driver"]::before {
+    background-image: url('../img/logo.jpeg');
+}
+
+.role-toggle button[data-role="admin"]::before {
+    background-image: url('../img/logo.jpeg');
+}
+
+.role-toggle button.active {
+    background-color: rgba(255, 255, 255, 0.25);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+    font-weight: bold;
+}
+
+.role-toggle button.active::before {
+    opacity: 0.2;
+}
+
+h2 {
+    color: var(--text-color);
+    margin-bottom: 20px;
+    font-weight: 400;
+    font-size: 24px;
+}
+
+input {
+    width: 100%;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 25px;
+    background-color: var(--input-bg);
+    color: #333;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 25px;
+    background-color: var(--secondary-color);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #065e6b;
+    transform: translateY(-2px);
+}
+
+/* Role Toggle */
+.role-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 5px;
+    position: relative;
+    z-index: 1;
+}
+
+.role-toggle button {
+    flex: 1;
+    padding: 10px 15px;
+    margin: 0 5px;
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.role-toggle button.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .login-view {
+        padding: 30px 20px;
+    }
+    
+    input, button {
+        padding: 12px;
+    }
+}
+.map-container {
+    width: 100%;
+    height: 400px;
+    margin: 20px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+.alert {
+    display: none;
+    color: white;
+    background-color: rgb(212, 137, 137);
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+}

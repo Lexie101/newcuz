@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Driver Panel</title>
+    <link rel="stylesheet" href="../css/driver.css">
+    <!-- Add Google Maps API script -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Driver Panel</h1>
+        
+        <div class="location-sharing">
+            <h2>Location Sharing</h2>
+            <button id="start-sharing">Start Sharing Location</button>
+            <button id="stop-sharing" disabled>Stop Sharing</button>
+            <div id="location-status">Status: Not sharing</div>
+        </div>
+        
+        <!-- Add a map to show driver's current location -->
+        <div class="map-container">
+            <div id="map"></div>
+        </div>
+        
+        <button id="logout">Logout</button>
+    </div>
+    
+    <script src="../js/script.js"></script>
+</body>
+</html>

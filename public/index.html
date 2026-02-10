@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cavendish Bus Tracker</title>
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+<body class="student-active">
+    <div class="container">
+        <h1>Cavendish Bus Tracker</h1>
+        
+        <div class="role-toggle">
+            <button class="active" data-role="student">Student</button>
+            <button data-role="driver">Driver</button>
+            <button data-role="admin">Admin</button>
+        </div>
+    
+
+        
+        <div id="student-view" class="login-view">
+            <h2>Student Login</h2>
+            <input type="email" id="student-email" placeholder="School Email">
+            <button id="student-login">Track Buses</button>
+            <div id="student-alert" class="alert"></div>
+
+        </div>
+        
+        <div id="driver-view" class="login-view" style="display:none;">
+            <h2>Driver Login</h2>
+            <input type="email" id="driver-email" placeholder="Email">
+            <input type="password" id="driver-password" placeholder="Password">
+            <button id="driver-login">Login</button>
+        </div>
+        
+        <div id="admin-view" class="login-view" style="display:none;">
+            <h2>Admin Login</h2>
+            <input type="email" id="admin-email" placeholder="Email">
+            <input type="password" id="admin-password" placeholder="Password">
+            <button id="admin-login">Login</button>
+        </div>
+        <div id="admin-alert" class="alert"></div>
+
+    </div>
+    
+    <script src="../js/script.js"></script>
+</body>
+</html>

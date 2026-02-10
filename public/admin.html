@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="../css/admin.css">  <!-- Corrected path -->
+</head>
+<body>
+    <div class="admin-container"> <!-- Changed class for more specific styling -->
+        <h1>Admin Dashboard</h1>
+        
+        <div class="driver-management card">
+            <h2>Driver Management</h2>
+            
+            <div class="add-driver">
+                <input type="email" id="new-driver-email" placeholder="Driver Email">
+                <input type="password" id="new-driver-password" placeholder="Password">
+                <button id="add-driver-btn">Add Driver</button>
+            </div>
+            
+            <div id="driver-list" class="card">
+                <h3>Current Drivers</h3>
+                <ul id="drivers">
+                    <!-- Driver items will be populated by script.js -->
+                </ul>
+            </div>
+        </div>
+        
+        <button id="logout" class="logout-btn">Logout</button>
+    </div>
+    
+    <script src="../js/script.js"></script>
+</body>
+</html>
